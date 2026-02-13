@@ -10,6 +10,7 @@ import { FuseV1Options, FuseVersion } from '@electron/fuses';
 const config: ForgeConfig = {
   packagerConfig: {
     asar: true,
+    executableName: 'grayhawks-ssh',
   },
   rebuildConfig: {},
   makers: [
@@ -23,6 +24,18 @@ const config: ForgeConfig = {
         categories: ['Network', 'Utility'],
         description: 'A premium, open-source SSH client.',
         productName: 'Grayhawks-SSH',
+        depends: [
+          'libnss3',
+          'libatk1.0-0',
+          'libatk-bridge2.0-0',
+          'libcups2',
+          'libgbm1',
+          'libasound2',
+          'libpangocairo-1.0-0',
+          'libxss1',
+          'libgtk-3-0',
+          'libsecret-1-0'
+        ]
       },
     }),
   ],

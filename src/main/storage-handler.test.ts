@@ -23,7 +23,7 @@ describe('StorageHandler', () => {
 
     it('should save and load a host', () => {
         const mockHost = { id: '1', name: 'Test', host: 'localhost', port: 22, username: 'user' };
-        const mockConfig = { hosts: [mockHost], groups: [] };
+        const mockConfig: any = { hosts: [mockHost], groups: [], snippets: [] };
 
         // Mock load
         (fs.existsSync as any).mockReturnValue(true);

@@ -18,6 +18,18 @@ export interface GroupConfig {
     name: string;
 }
 
+export interface SnippetConfig {
+    id: string;
+    name: string;
+    content: string;
+}
+
+export interface AppConfig {
+    hosts: HostConfig[];
+    groups: GroupConfig[];
+    snippets: SnippetConfig[];
+}
+
 export class StorageHandler {
     private configPath: string;
 
@@ -30,22 +42,29 @@ export class StorageHandler {
         ipcMain.handle('storage-get-config', () => this.loadConfig());
         ipcMain.handle('storage-save-host', (event, host: HostConfig) => this.saveHost(host));
         ipcMain.handle('storage-delete-host', (event, hostId: string) => this.deleteHost(hostId));
+        ipcMain.handle('storage-save-snippet', (event, snippet: SnippetConfig) => this.saveSnippet(snippet));
+        ipcMain.handle('storage-delete-snippet', (event, snippetId: string) => this.deleteSnippet(snippetId));
     }
 
-    private loadConfig() {
+    private loadConfig(): AppConfig {
         if (!fs.existsSync(this.configPath)) {
-            return { hosts: [], groups: [] };
+            return { hosts: [], groups: [], snippets: [] };
         }
         try {
             const data = fs.readFileSync(this.configPath, 'utf8');
-            return JSON.parse(data);
+            const config = JSON.parse(data);
+            return {
+                hosts: config.hosts || [],
+                groups: config.groups || [],
+                snippets: config.snippets || [],
+            };
         } catch (e) {
             console.error('Failed to load config', e);
-            return { hosts: [], groups: [] };
+            return { hosts: [], groups: [], snippets: [] };
         }
     }
 
-    private saveConfig(config: { hosts: HostConfig[]; groups: GroupConfig[] }) {
+    private saveConfig(config: AppConfig) {
         try {
             fs.writeFileSync(this.configPath, JSON.stringify(config, null, 2));
             return true;
@@ -53,6 +72,23 @@ export class StorageHandler {
             console.error('Failed to save config', e);
             return false;
         }
+    }
+
+    private saveSnippet(snippet: SnippetConfig) {
+        const config = this.loadConfig();
+        const index = config.snippets.findIndex((s) => s.id === snippet.id);
+        if (index >= 0) {
+            config.snippets[index] = snippet;
+        } else {
+            config.snippets.push(snippet);
+        }
+        return this.saveConfig(config);
+    }
+
+    private deleteSnippet(snippetId: string) {
+        const config = this.loadConfig();
+        config.snippets = config.snippets.filter((s) => s.id !== snippetId);
+        return this.saveConfig(config);
     }
 
     private saveHost(host: HostConfig) {

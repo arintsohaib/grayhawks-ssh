@@ -1,10 +1,11 @@
 {
-  "name": "app",
-  "productName": "app",
+  "name": "grayhawk-sentinel-ssh",
+  "productName": "Grayhawk-Sentinel-SSH",
   "version": "1.0.0",
-  "description": "My Electron application description",
+  "description": "A premium, open-source SSH client with SFTP, Tunnels, and Glassmorphism UI.",
   "main": ".vite/build/main.js",
   "private": true,
+  "homepage": "https://grayhawks.com",
   "scripts": {
     "start": "electron-forge start -- --no-sandbox --disable-gpu",
     "package": "electron-forge package",
@@ -13,8 +14,19 @@
     "lint": "eslint --ext .ts,.tsx .",
     "test": "vitest run"
   },
-  "keywords": [],
-  "author": "root",
+  "keywords": [
+    "ssh",
+    "sftp",
+    "terminal",
+    "electron",
+    "glassmorphism",
+    "grayhawk",
+    "sentinel",
+    "ssh-client",
+    "ssh-tunneling",
+    "open-source"
+  ],
+  "author": "Grayhawk Sentinel",
   "license": "MIT",
   "devDependencies": {
     "@electron-forge/cli": "^7.11.1",

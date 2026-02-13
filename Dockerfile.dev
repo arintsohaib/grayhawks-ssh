@@ -64,6 +64,9 @@ RUN apt-get update && apt-get install -y \
     libxi6 \
     libxrender1 \
     libxtst6 \
+    dpkg \
+    dpkg-dev \
+    fakeroot \
     build-essential \
     python3 \
     libsecret-1-dev \
